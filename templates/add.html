@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nai Entry - Weather Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky: #e8f4f8;
+            --deep: #1a2f4e;
+            --rain: #6b9ab8;
+            --sun: #f0c040;
+            --storm: #4a6b8a;
+            --mist: #c8dde8;
+            --ink: #2c3e50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(160deg, #d6eaf5 0%, #e8f4f8 40%, #f0e6d3 100%);
+            min-height: 100vh;
+            color: var(--ink);
+        }
+
+        header {
+            padding: 40px 40px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            color: var(--storm);
+            text-decoration: none;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: var(--rain); }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep);
+            margin-top: 20px;
+        }
+
+        .page-title span { font-style: italic; color: var(--rain); }
+
+        .form-card {
+            max-width: 700px;
+            margin: 30px auto 80px;
+            padding: 0 40px;
+        }
+
+        .form-inner {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.95);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--storm);
+            margin-bottom: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--mist);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--ink);
+            background: rgba(255,255,255,0.7);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--rain);
+            box-shadow: 0 0 0 4px rgba(107,154,184,0.15);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .weather-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .weather-opt input[type="radio"] { display: none; }
+
+        .weather-opt label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 16px 10px;
+            border: 2px solid var(--mist);
+            border-radius: 14px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.5);
+            transition: all 0.2s;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 0.85rem;
+            color: var(--storm);
+        }
+
+        .weather-opt label .icon { font-size: 1.8rem; }
+
+        .weather-opt input[type="radio"]:checked + label {
+            border-color: var(--rain);
+            background: rgba(107,154,184,0.12);
+            color: var(--deep);
+        }
+
+        .weather-opt label:hover {
+            border-color: var(--rain);
+            transform: translateY(-2px);
+        }
+
+        .mood-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mood-opt input[type="radio"] { display: none; }
+
+        .mood-opt label {
+            padding: 10px 20px;
+            border: 2px solid var(--mist);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: var(--storm);
+            background: rgba(255,255,255,0.5);
+            transition: all 0.2s;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .mood-opt input[type="radio"]:checked + label {
+            border-color: #f59e0b;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--deep);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--rain);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(107,154,184,0.35);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="back-link">← Wapas jayen</a>
+    <h1 class="page-title">Nai <span>Entry</span></h1>
+</header>
+
+<div class="form-card">
+    <div class="form-inner">
+        <form action="/add" method="POST">
+
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Tarikh (Date)</label>
+                    <input type="date" name="date" value="{{ today }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Darje hararat (°C)</label>
+                    <input type="number" name="temperature" placeholder="Jaise: 28" min="-20" max="60">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Mausam kaisa tha?</label>
+                <div class="weather-options">
+                    <div class="weather-opt">
+                        <input type="radio" name="weather" id="w1" value="Sunny" required>
+                        <label for="w1"><span class="icon">☀️</span>Dhoop</label>
+                    </div>
+                    <div class="weather-opt">
+                        <input type="radio" name="weather" id="w2" value="Cloudy">
+                        <label for="w2"><span class="icon">☁️</span>Baadal</label>
+                    </div>
+                    <div class="weather-opt">
+                        <input type="radio" name="weather" id="w3" value="Rainy">
+                        <label for="w3"><span class="icon">🌧️</span>Baarish</label>
+                    </div>
+                    <div class="weather-opt">
+                        <input type="radio" name="weather" id="w4" value="Windy">
+                        <label for="w4"><span class="icon">🌬️</span>Hawa</label>
+                    </div>
+                    <div class="weather-opt">
+                        <input type="radio" name="weather" id="w5" value="Stormy">
+                        <label for="w5"><span class="icon">⛈️</span>Toofan</label>
+                    </div>
+                    <div class="weather-opt">
+                        <input type="radio" name="weather" id="w6" value="Snowy">
+                        <label for="w6"><span class="icon">❄️</span>Barfbaari</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Aaj ka mood?</label>
+                <div class="mood-options">
+                    {% for mood in ['😊 Khush', '😢 Udaas', '😐 Theek', '😴 Thaka', '😤 Gussa', '😌 Sukoon'] %}
+                    <div class="mood-opt">
+                        <input type="radio" name="mood" id="m{{ loop.index }}" value="{{ mood }}" required>
+                        <label for="m{{ loop.index }}">{{ mood }}</label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Aaj ke notes</label>
+                <textarea name="note" placeholder="Aaj kya hua? Kya mehsoos kiya? Kuch bhi likho..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Entry Save Karein ✓</button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

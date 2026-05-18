@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky: #e8f4f8;
+            --deep: #1a2f4e;
+            --cloud: #ffffff;
+            --rain: #6b9ab8;
+            --sun: #f0c040;
+            --storm: #4a6b8a;
+            --mist: #c8dde8;
+            --ink: #2c3e50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(160deg, #d6eaf5 0%, #e8f4f8 40%, #f0e6d3 100%);
+            min-height: 100vh;
+            color: var(--ink);
+        }
+
+        header {
+            padding: 48px 40px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: var(--deep);
+            line-height: 1;
+        }
+
+        .logo span {
+            font-style: italic;
+            color: var(--rain);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--storm);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .add-btn {
+            background: var(--deep);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 40px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.04em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(26,47,78,0.2);
+        }
+
+        .add-btn:hover {
+            background: var(--rain);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(107,154,184,0.4);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 16px;
+            padding: 20px 28px;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--deep);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--storm);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--storm);
+            font-size: 0.95rem;
+        }
+
+        .entries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .entry-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .entry-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rain), var(--sun));
+        }
+
+        .entry-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(26,47,78,0.12);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .entry-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--deep);
+            font-weight: 700;
+        }
+
+        .entry-weather-icon {
+            font-size: 2rem;
+        }
+
+        .entry-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            background: var(--mist);
+            color: var(--storm);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .tag.mood { background: #fef3c7; color: #92400e; }
+        .tag.temp { background: #d1fae5; color: #065f46; }
+
+        .entry-note {
+            color: #4a5568;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            font-style: italic;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(200,221,232,0.5);
+        }
+
+        .delete-btn {
+            background: none;
+            border: 1px solid #fca5a5;
+            color: #ef4444;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #fef2f2;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--mist);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <div class="logo">Weather <span>Journal</span></div>
+        <div class="subtitle">Apni diary, apna mausam</div>
+    </div>
+    <a href="/add" class="add-btn">+ Nai Entry</a>
+</header>
+
+<div class="container">
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-number">{{ entries|length }}</div>
+            <div class="stat-label">Total Entries</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                {% set moods = entries | map(attribute='mood') | list %}
+                {% if moods %}{{ moods | most_common }}{% else %}—{% endif %}
+            </div>
+            <div class="stat-label">Common Mood</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                {% set weathers = entries | map(attribute='weather') | list %}
+                {% if weathers %}{{ weathers | most_common }}{% else %}—{% endif %}
+            </div>
+            <div class="stat-label">Common Weather</div>
+        </div>
+    </div>
+
+    {% if entries %}
+        <div class="section-title">Tamam Entries ({{ entries|length }})</div>
+        <div class="entries-grid">
+            {% for entry in entries %}
+            <div class="entry-card">
+                <div class="card-top">
+                    <div class="entry-date">{{ entry.date }}</div>
+                    <div class="entry-weather-icon">
+                        {% if entry.weather == 'Sunny' %}☀️
+                        {% elif entry.weather == 'Cloudy' %}☁️
+                        {% elif entry.weather == 'Rainy' %}🌧️
+                        {% elif entry.weather == 'Windy' %}🌬️
+                        {% elif entry.weather == 'Snowy' %}❄️
+                        {% elif entry.weather == 'Stormy' %}⛈️
+                        {% else %}🌤️{% endif %}
+                    </div>
+                </div>
+                <div class="entry-meta">
+                    <span class="tag mood">{{ entry.mood }}</span>
+                    <span class="tag">{{ entry.weather }}</span>
+                    {% if entry.temperature %}
+                    <span class="tag temp">{{ entry.temperature }}°C</span>
+                    {% endif %}
+                </div>
+                {% if entry.note %}
+                <div class="entry-note">"{{ entry.note }}"</div>
+                {% endif %}
+                <div class="card-footer">
+                    <form action="/delete/{{ entry.id }}" method="POST" onsubmit="return confirm('Delete karein?')">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🌤️</div>
+            <h2>Koi entry nahi hai abhi</h2>
+            <p>Pehli entry add karein aur apna mausam record karein!</p>
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
